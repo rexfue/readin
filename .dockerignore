@@ -1,0 +1,9 @@
+node-modules
+.gitignore
+.dockerignore
+build_and_copy.sh
+docker-compose.yml
+Dockerfile*
+INFLUXSERVER
+TRANSFERE
+
