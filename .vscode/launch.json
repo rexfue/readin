@@ -15,6 +15,7 @@
             "args": [],
             "env": {
                 "MONGOPORT": "27098",
+                "TYP": "['noise', 'thp']"
             }
         }
     ]
