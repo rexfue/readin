@@ -5,11 +5,11 @@ import { logit, logerror } from './logit.js'
 import { DateTime } from 'luxon'
 import { statistics } from'./readdata.js'
 
+let DEVELOP = process.env.DEVELOP || 'false'
 
 let INFLUXHOST = process.env.INFLUXHOST || "localhost"
 let INFLUXPORT = process.env.INFLUXPORT || 8086
-let INFLUXTOKEN = process.env.INFLUXTOKEN ||
-    "xuxTjvV7L3Mlr9diG36gMxExP_SbFntuJkp9KYj2_Hnz5U9zbCo7wurdkQqDtKO0Zchr6wbS8kGNW1L5I2V9YQ=="
+let INFLUXTOKEN = process.env.INFLUXTOKEN || 'empty'
 let INFLUXDATABUCKET = process.env.INFLUXDATABUCKET || "sensor_data"
 let INFLUXORG = process.env.INFLUXORG || "citysensor"
 
@@ -46,7 +46,10 @@ export const influxRead = async (query) => {
 export const influxWrite = async (data) => {
     let start = DateTime.now()
     let ret
-    // logit(INFLUXURL_WRITE)
+    logit(INFLUXURL_WRITE)
+    if (DEVELOP === 'true') {
+        logit(`Token: ${INFLUXTOKEN}`)
+    }
     try {
         ret = await axios({
             method: 'post',

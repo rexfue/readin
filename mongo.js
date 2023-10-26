@@ -5,7 +5,7 @@ import { logit, logerror } from './logit.js'
 import { statistics } from './readdata.js'
 import { DateTime } from 'luxon'
 
-// const nodemailer = require('nodemailer');
+let DEVELOP = process.env.DEVELOP || 'false'
 
 let MONGOHOST = process.env.MONGOHOST || 'localhost'
 let MONGOPORT = process.env.MONGOPORT || 27017
@@ -16,10 +16,10 @@ let MONGOBASE = process.env.MONGOBASE || 'allsensors'
 
 let MONGO_URL = 'mongodb://' + MONGOHOST + ':' + MONGOPORT;  	// URL to mongo database
 if (MONGOAUTH == 'true') {
-    MONGO_URL = 'mongodb://' + MONGOUSRP + '@' + MONGOHOST + ':' + MONGOPORT + '/?authSource=' + MONGOBASE;          // URL to mongo database
+    MONGO_URL = 'mongodb://' + MONGOUSRP + '@' + MONGOHOST + ':' + MONGOPORT + '/?authSource=admin';          // URL to mongo database
 }
 
-export const property_coll = 'pptest'
+export const property_coll = 'properties'
 
 const addandshowstatistics = (client, text, field, start) => {
     statistics[field] = DateTime.now().diff(start, ['seconds']).toObject().seconds
@@ -28,9 +28,17 @@ const addandshowstatistics = (client, text, field, start) => {
 
 export const connectMongo = async () => {
     try {
-        logit(`Try to connect to ${MONGO_URL}`)
+        if(DEVELOP === 'true')  {
+            logit(`Try to connect to ${MONGO_URL}`)
+        } else {
+            logit(`Try to connect to ${'mongodb://' + MONGOHOST + ':' + MONGOPORT}`)
+        }
         let client = await MongoClient.connect(MONGO_URL, { useNewUrlParser: true, useUnifiedTopology: true })
-        logit(`Mongodbase connected to ${MONGO_URL}`)
+        if ( DEVELOP === 'true') {
+            logit(`Mongodbase connected to ${MONGO_URL}`)
+        } else {
+            logit('Mongodbase connected')
+        }
         return client
     }
     catch (error) {
