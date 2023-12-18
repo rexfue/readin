@@ -1,2 +1,2 @@
-1-59/5 * * * *      cd /opt/app && npm start
+3-59/5 * * * *      cd /opt/app && npm start
 

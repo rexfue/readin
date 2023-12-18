@@ -1,45 +1,54 @@
 version: '3.9'
 
 volumes:
-  mongo_data_1:
+  mongo_vol:
+  influx_vol:
 
 services:
-  node:
+  timeseries:
     image: timeseries
     environment:
       DEVELOP: "true"
       MONGOHOST: mongodb
+      MONGOUSRP: "rexfue:noise4mongo"
+      MONGOAUTH: "true"
       INFLUXHOST: influxdb
+      INFLUXTOKEN: "q35XUBaElzcy8dDd9HF2_mpeHvYCampZg_9mJNP5jeBQRopq3EWIzNTZ555QLSIXhZC05RXCoFgjiaT7VzyNkQ=="   
       TYP: "[\"noise\", \"thp\"]"
     volumes:
       - ${PWD}/log:/var/log
     container_name: timeseries
     restart: unless-stopped
 
-  influx:
-    image: influxdb:latest
-    container_name: influxdb
+  mongodb:
+    image: mongo:6
     volumes:
-      - ${PWD}/INFLUXSERVER/data:/var/lib/influxdb2
-      - ${PWD}/INFLUXSERVER/config:/etc/influxdb2
+      - ${PWD}/entries:/docker-entrypoint-initdb.d
+      - mongo_vol:/data/db
     ports:
-      - '8086:8086'
+      - "27017:27017"
+    container_name: mongodb
     environment:
-      DOCKER_INFLUXDB_INIT_MODE: ${DOCKER_INFLUXDB_INIT_MODE}
-      DOCKER_INFLUXDB_INIT_USERNAME: ${DOCKER_INFLUXDB_INIT_USERNAME}
-      DOCKER_INFLUXDB_INIT_PASSWORD: ${DOCKER_INFLUXDB_INIT_PASSWORD}
-      DOCKER_INFLUXDB_INIT_ORG: ${DOCKER_INFLUXDB_INIT_ORG}
-      DOCKER_INFLUXDB_INIT_BUCKET: ${DOCKER_INFLUXDB_INIT_BUCKET}
+      - MONGO_INITDB_DATABASE=sensor_data
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_ROOT_PASSWORD}
     restart: unless-stopped
 
-  mongodb:
-    image: mongo
-    volumes:
-      - mongo_data_1:/data/db
-      - ${PWD}/TRANSFERE:/TRANSFERE
+  influxdb:
+    image: influxdb:2.0
     ports:
-      - "27098:27017"
-    container_name: mongodb
-    # command: '--auth'
-    restart: unless-stopped
+      - '8086:8086'
+    volumes:
+      - influx_vol:/var/lib/influxdb2
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${DOCKER_INFLUXDB_INIT_USERNAME}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${DOCKER_INFLUXDB_INIT_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: citysensor
+      DOCKER_INFLUXDB_INIT_BUCKET: sensor_data
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${DOCKER_INFLUXTOKEN}
+    restart:
+      unless-stopped
+    container_name: influxdb
+
 

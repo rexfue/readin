@@ -6,4 +6,5 @@ docker-compose.yml
 Dockerfile*
 INFLUXSERVER
 TRANSFERE
+data
 

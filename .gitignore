@@ -3,5 +3,7 @@ node_modules
 .idea
 .env
 log
+docs/Readme.md_x
+docs/Readme_tmp.html
 
 

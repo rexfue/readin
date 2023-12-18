@@ -49,4 +49,3 @@ function saveDatatoFile(fn, data) {
 function readDatafromFile(fn) {
     return JSON.parse(fs.readFileSync(fn))
 }
-

@@ -14,8 +14,8 @@
 
 set -x
 port=""
-orgName=timeseries
-name=timeseries
+orgName=readin
+name=readin
 
 usage()
 {

@@ -11,7 +11,7 @@ let MONGOHOST = process.env.MONGOHOST || 'localhost'
 let MONGOPORT = process.env.MONGOPORT || 27017
 let MONGOAUTH = process.env.MONGOAUTH || 'false'
 let MONGOUSRP = process.env.MONGOUSRP || ''
-let MONGOBASE = process.env.MONGOBASE || 'allsensors'
+let MONGOBASE = process.env.MONGOBASE || 'sensor_data'
 
 
 let MONGO_URL = 'mongodb://' + MONGOHOST + ':' + MONGOPORT;  	// URL to mongo database
