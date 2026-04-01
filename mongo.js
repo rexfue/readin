@@ -1,4 +1,4 @@
-/* Interface for MongoDB
+ /* Interface for MongoDB
 */
 import { MongoClient } from 'mongodb'
 import { logit, logerror } from './logit.js'

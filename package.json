@@ -1,7 +1,7 @@
 {
-  "name": "timeseries_mongo",
-  "version": "2.0.2",
-  "date": "2023-12-17",
+  "name": "readin",
+  "version": "2.0.3",
+  "date": "2026-04-01",
   "description": "",
   "main": "main.js",
   "scripts": {

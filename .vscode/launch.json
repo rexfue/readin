@@ -14,8 +14,8 @@
             "program": "${workspaceFolder}/fetchnewdata.js",
             "args": [],
             "env": {
-                "MONGOPORT": "27098",
-                "TYP": "['noise', 'thp']"
+                "MONGOPORT": "27017",
+                "TYP": "['radioactivity', 'thp']"
             }
         }
     ]

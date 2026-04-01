@@ -5,20 +5,20 @@ volumes:
   influx_vol:
 
 services:
-  timeseries:
-    image: timeseries
-    environment:
-      DEVELOP: "true"
-      MONGOHOST: mongodb
-      MONGOUSRP: "rexfue:noise4mongo"
-      MONGOAUTH: "true"
-      INFLUXHOST: influxdb
-      INFLUXTOKEN: "q35XUBaElzcy8dDd9HF2_mpeHvYCampZg_9mJNP5jeBQRopq3EWIzNTZ555QLSIXhZC05RXCoFgjiaT7VzyNkQ=="   
-      TYP: "[\"noise\", \"thp\"]"
-    volumes:
-      - ${PWD}/log:/var/log
-    container_name: timeseries
-    restart: unless-stopped
+#  timeseries:
+#    image: timeseries
+#    environment:
+#      DEVELOP: "true"
+#      MONGOHOST: mongodb
+#      MONGOUSRP: "rexfue:noise4mongo"
+#      MONGOAUTH: "true"
+#      INFLUXHOST: influxdb
+#      INFLUXTOKEN: "q35XUBaElzcy8dDd9HF2_mpeHvYCampZg_9mJNP5jeBQRopq3EWIzNTZ555QLSIXhZC05RXCoFgjiaT7VzyNkQ=="   
+#      TYP: "[\"noise\", \"thp\"]"
+#    volumes:
+#      - ${PWD}/log:/var/log
+#    container_name: timeseries
+#    restart: unless-stopped
 
   mongodb:
     image: mongo:6
